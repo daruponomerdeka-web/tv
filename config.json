@@ -43,7 +43,9 @@
    "y": 100,
    "w": 1880,
    "h": 910,
-   "vids": [],
+   "vids": [
+    "https://www.youtube.com/watch?v=jbwTpXMBmFo"
+   ],
    "mute": true,
    "fit": "cover",
    "cap": "Video",
