@@ -35,6 +35,19 @@
    "mute": true,
    "fit": "cover",
    "cap": ""
+  },
+  {
+   "id": "zmxsone6a",
+   "type": "video",
+   "x": 20,
+   "y": 100,
+   "w": 1880,
+   "h": 910,
+   "vids": [],
+   "mute": true,
+   "fit": "cover",
+   "cap": "Video",
+   "ytsec": 30
   }
  ]
 }
