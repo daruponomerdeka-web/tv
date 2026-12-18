@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TV Display</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="signage.css">
+<style>body{cursor:none}</style>
+</head>
+<body>
+<div id="player"><div class="canvas" id="pc"></div></div>
+<script src="signage.js"></script>
+<script>
+let last='';
+function draw(){render($('#pc'),true,false);fit($('#pc'),0)}
+async function load(){
+  try{
+    const r=await fetch('config.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const t=await r.text();if(t===last)return;
+    const n=JSON.parse(t);if(n&&n.z){last=t;cfg=n;draw()}
+  }catch(e){}
+}
+draw();load();
+setInterval(load,30000);                     // cek perubahan tiap 30 detik
+setTimeout(()=>location.reload(),6*3600e3);  // refresh tiap 6 jam agar tetap ringan
+addEventListener('resize',()=>fit($('#pc'),0));
+document.addEventListener('dblclick',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()});
+try{navigator.wakeLock?.request('screen')}catch(e){}
+</script>
+</body>
+</html>

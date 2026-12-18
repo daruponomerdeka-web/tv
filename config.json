@@ -1,0 +1,40 @@
+{
+ "w": 1920,
+ "h": 1080,
+ "bg": "#2a0d10",
+ "bgx": "",
+ "z": [
+  {
+   "id": "a",
+   "type": "logo",
+   "x": 0,
+   "y": 0,
+   "w": 240,
+   "h": 80,
+   "img": "media/logo.png",
+   "bgc": "#ffffff"
+  },
+  {
+   "id": "b",
+   "type": "clock",
+   "x": 240,
+   "y": 0,
+   "w": 1680,
+   "h": 80,
+   "t": "CV. Aneka Teknologi Indonesia",
+   "s": "Melayani dengan sepenuh hati"
+  },
+  {
+   "id": "c",
+   "type": "video",
+   "x": 0,
+   "y": 80,
+   "w": 1920,
+   "h": 1000,
+   "vids": [],
+   "mute": true,
+   "fit": "cover",
+   "cap": ""
+  }
+ ]
+}
