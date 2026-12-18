@@ -42,6 +42,11 @@ function render(root,live,ed){
         const play=()=>{
           clearTimeout(tm);if(!box.isConnected)return;box.replaceChildren();
           const u=vs[i],y=yid(u),nx=()=>{i=(i+1)%vs.length;play()};
+          if(/\.(jpe?g|png|webp|gif)(\?.*)?$/i.test(u)){
+            const im=mk('img','',`width:100%;height:100%;object-fit:${z.fit==='contain'?'contain':'cover'}`);im.src=u;box.append(im);
+            if(live&&vs.length>1)tm=setTimeout(nx,Math.max(3,z.imgsec||10)*1000);
+            return;
+          }
           if(y){
             if(!live){const d=mk('div','col',`height:100%;color:#fff;font-size:${m*.04}px`);d.textContent='▶ YouTube';box.append(d);return}
             const f=mk('iframe','',`width:100%;height:100%;border:0`);f.allow='autoplay; encrypted-media';
